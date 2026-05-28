@@ -1,0 +1,157 @@
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Flip Clock Widget</title>
+
+<style>
+
+body{
+margin:0;
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+font-family: "Lora", serif;
+}
+
+/* container */
+
+.clock{
+display:flex;
+gap:1px;
+}
+
+/* panels */
+
+.panel{
+background:#d8c3a7;
+width:160px;
+height:200px;
+border-radius:10px;
+position:relative;
+display:flex;
+justify-content:center;
+align-items:center;
+overflow:hidden;
+}
+
+/* middle horizontal line */
+
+.panel::after
+{
+content:"";
+position:absolute;
+width:100%;
+height:2px;
+background:white;
+top:50%;
+left:0;
+opacity:0.7;
+}
+
+/* vertical line between digits */
+
+.separator{
+width:2px;
+background:white;
+opacity:0.7;
+}
+
+/* numbers */
+
+.number{
+font-size:110px;
+font-weight:900;
+color:rgb(179, 144, 99);
+line-height:1;
+}
+
+/* small text */
+
+.label{
+position:absolute;
+bottom:10px;
+left:12px;
+font-size:16px;
+font-weight:bold;
+color:rgb(143, 123, 87);
+}
+
+.day{
+right:12px;
+left:auto;
+}
+
+/* responsive */
+
+@media(max-width:500px){
+
+.panel{
+width:120px;
+height:150px;
+}
+
+.number{
+font-size:80px;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="clock">
+
+<div class="panel">
+<div class="number" id="hour">05</div>
+<div class="label">PM</div>
+</div>
+
+<div class="separator"></div>
+
+<div class="panel">
+<div class="number" id="minute">05</div>
+<div class="label day" id="day">MONDAY</div>
+</div>
+
+</div>
+
+<script>
+
+function updateClock(){
+
+let now = new Date()
+
+let hours = now.getHours()
+let minutes = now.getMinutes()
+
+let ampm = hours >= 12 ? "PM" : "AM"
+
+hours = hours % 12
+hours = hours ? hours : 12
+
+hours = hours < 10 ? "0"+hours : hours
+minutes = minutes < 10 ? "0"+minutes : minutes
+
+document.getElementById("hour").textContent = hours
+document.getElementById("minute").textContent = minutes
+
+document.querySelector(".label").textContent = ampm
+
+const days = ["SUNDAY","MONDAY","TUESDAY","WEDNESDAY","THURSDAY","FRIDAY","SATURDAY"]
+
+document.getElementById("day").textContent = days[now.getDay()]
+
+}
+
+updateClock()
+
+setInterval(updateClock,1000)
+
+</script>
+
+</body>
+</html>
